@@ -6,6 +6,8 @@ const font = (pkg, file) =>
   'data:font/woff2;base64,' +
   readFileSync(`node_modules/@fontsource-variable/${pkg}/files/${file}`).toString('base64');
 
+const photo = 'data:image/webp;base64,' + readFileSync('public/arjun-320.webp').toString('base64');
+
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:Inter;src:url(${font('inter', 'inter-latin-wght-normal.woff2')});font-weight:100 900}
 @font-face{font-family:Jakarta;src:url(${font('plus-jakarta-sans', 'plus-jakarta-sans-latin-wght-normal.woff2')});font-weight:200 800}
@@ -15,11 +17,13 @@ h1{font-family:Jakarta;color:#fff;font-size:104px;font-weight:800;margin:18px 0 
 p{font-size:38px;margin:0;line-height:1.35}
 .bar{margin-top:48px;width:180px;height:10px;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#06b6d4)}
 .u{position:absolute;right:96px;bottom:64px;font-size:26px;color:#94a3b8}
+.ph{position:absolute;right:110px;top:150px;width:260px;height:260px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px #0f172a,0 0 0 14px rgba(6,182,212,.6)}
 </style></head><body>
 <div class="k">B.Tech Computer Science · Sitare University</div>
 <h1>Arjun Kadam</h1>
 <p>Builds full-stack apps and ML systems,<br>and ships them live.</p>
 <div class="bar"></div>
+<img class="ph" src="${photo}" alt="">
 <div class="u">arjunkadam.vercel.app</div>
 </body></html>`;
 
