@@ -38,6 +38,7 @@ export interface Project {
   code?: string;
   image: ImageMetadata;
   badge?: 'Team project' | 'Rebuilt from a team project' | 'Co-founder';
+  note?: string;
   credit?: string;
 }
 
@@ -56,10 +57,11 @@ export const projects: Project[] = [
       { value: '18', label: 'PRs reviewed' },
     ],
     categories: ['Full-stack'],
-    live: 'https://team33-core.vercel.app',
+    live: 'https://team33-ats-arjunkadam.vercel.app',
     code: gh('team33-ats'),
     image: team33,
     badge: 'Team project',
+    note: 'Redesigned UI (Rankloop) by Arjun; original team app built in the CPS course.',
     credit:
       'Creative Problem Solving course, Sitare University. 4-person team with Anand Singh, Bhagwati and Maneesh Sakhwar; the LLM ranking and secret-scan CI were teammates’ work.',
   },

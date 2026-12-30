@@ -57,6 +57,7 @@ const headingId = `p-${p.slug}`;
         }
       </ul>
 
+      {p.note && <p class="text-xs leading-relaxed font-medium text-brand dark:text-indigo-300">{p.note}</p>}
       {p.credit && <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{p.credit}</p>}
 
       <div class="mt-auto flex gap-2 pt-1">

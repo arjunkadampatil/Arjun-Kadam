@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
 const SITES = {
-  'team33-ats': 'https://team33-core.vercel.app',
+  'team33-ats': 'https://team33-ats-arjunkadam.vercel.app',
   clinicms: 'https://clinicms-sigma.vercel.app',
   eventsphere: 'https://eventsphere-arjunkadam.vercel.app',
   edusaathi: 'https://edusaathi-arjunkadam.vercel.app',
