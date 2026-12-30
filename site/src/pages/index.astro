@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { categories, projects } from '../data/projects';
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/arjunkadampatil' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arjun-kadam-a2394631a' },
+  { label: 'LeetCode', href: 'https://leetcode.com/u/arjunkadampatil' },
+];
+const email = 'arjunkadampatil693@gmail.com';
+
+const skills: Record<string, string[]> = {
+  Languages: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL'],
+  Frontend: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Recharts', 'd3-force', 'CodeMirror 6', 'KaTeX'],
+  Backend: [
+    'Spring Boot',
+    'Node.js',
+    'Express',
+    'Django / DRF',
+    'FastAPI',
+    'Socket.IO',
+    'PostgreSQL',
+    'MongoDB',
+    'SQLite',
+    'Flyway',
+  ],
+  'Data / ML': [
+    'PyTorch',
+    'ONNX Runtime Web',
+    'transformers.js',
+    'Gemini API',
+    'pandas',
+    'NetworkX',
+    'SciPy',
+    'statsmodels',
+  ],
+  'DevOps / Cloud': [
+    'GitHub Actions',
+    'Docker',
+    'Vercel',
+    'Render',
+    'Supabase',
+    'Neon',
+    'MongoDB Atlas',
+    'Playwright',
+    'pytest',
+    'Vitest',
+    'Testcontainers',
+  ],
+};
+
+const scholarships = [
+  'Sitare Foundation: 100% B.Tech scholarship',
+  'Reliance Foundation Undergraduate Scholarship',
+  'Foundation for Excellence (FFE) Scholarship',
+  'Dakshana Foundation: JEE coaching scholarship',
+];
+---
+
+<Base
+  title="Arjun Kadam · Full-stack & ML projects"
+  description="Arjun Kadam, B.Tech Computer Science student at Sitare University (with SRMU, Lucknow). Builds full-stack apps and ML systems and ships them live."
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20" aria-labelledby="hero-title">
+    <p class="eyebrow">B.Tech Computer Science · Graduating May 2028</p>
+    <h1 id="hero-title" class="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl">Arjun Kadam</h1>
+    <p class="mt-3 text-base text-slate-600 sm:text-lg dark:text-slate-400">
+      Sitare University (with SRMU, Lucknow)
+    </p>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-800 sm:text-xl dark:text-slate-200">
+      I build full-stack apps and ML systems, and ship them live.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="#projects">Projects</a>
+      <a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf">Resume (PDF)</a>
+      {
+        links.map((l) => (
+          <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener me">
+            {l.label}
+          </a>
+        ))
+      }
+      <a class="btn btn-ghost" href={`mailto:${email}`}>Email</a>
+    </div>
+    <div aria-hidden="true" class="mt-12 h-1 w-24 rounded-full bg-gradient-to-r from-brand to-accent"></div>
+  </section>
+
+  <section id="projects" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-title">Projects</h2>
+    <p class="mt-2 max-w-2xl">
+      Every number below comes from the project’s own README or results files. Team projects say who did what.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" id="filters">
+      <button type="button" class="chip" aria-pressed="true" data-filter="All">All</button>
+      {
+        categories.map((c) => (
+          <button type="button" class="chip" aria-pressed="false" data-filter={c}>
+            {c}
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" aria-live="polite" id="filter-status"></p>
+
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </ul>
+  </section>
+
+  <section id="startup" class="defer-render bg-slate-50 py-16 dark:bg-slate-900/50" aria-labelledby="startup-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="eyebrow">Startup</p>
+      <h2 id="startup-title" class="section-title mt-2">Karigari Andaz</h2>
+      <p class="mt-1 font-medium text-slate-800 dark:text-slate-200">Co-founder &amp; Tech Lead · Jun 2026 – present</p>
+      <div class="mt-5 grid gap-6 lg:grid-cols-[2fr_1fr]">
+        <div class="space-y-4 leading-relaxed">
+          <p>
+            A Shopify storefront for hand-embroidered Lucknow chikankari: 25 products across 10 collections, wholesale and
+            export enquiries, custom orders, artisan onboarding through “Sell with Us”, multi-currency prices, and UPI,
+            card or cash-on-delivery payment.
+          </p>
+          <p>It is built on field research in about 20 chikankari workshops and shops in Lucknow.</p>
+          <a class="btn btn-primary" href="https://karigariandaz.myshopify.com" target="_blank" rel="noopener">
+            Visit the store<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <dl class="grid grid-cols-3 gap-3 self-start lg:grid-cols-1">
+          <div class="card flex flex-col-reverse justify-end p-4">
+            <dt class="text-sm text-slate-600 dark:text-slate-400">products</dt>
+            <dd class="font-display text-2xl font-bold text-slate-900 dark:text-white">25</dd>
+          </div>
+          <div class="card flex flex-col-reverse justify-end p-4">
+            <dt class="text-sm text-slate-600 dark:text-slate-400">collections</dt>
+            <dd class="font-display text-2xl font-bold text-slate-900 dark:text-white">10</dd>
+          </div>
+          <div class="card flex flex-col-reverse justify-end p-4">
+            <dt class="text-sm text-slate-600 dark:text-slate-400">workshops &amp; shops visited</dt>
+            <dd class="font-display text-2xl font-bold text-slate-900 dark:text-white">~20</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="defer-render mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="experience-title">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 id="experience-title" class="section-title">Experience</h2>
+        <div class="card mt-5 p-5">
+          <h3 class="font-bold">Software Development Intern · InternPro</h3>
+          <p class="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Jul – Sep 2025</p>
+          <p class="mt-3 text-sm leading-relaxed">
+            Built a role-based clinic management system in a 5-member team. It later became{' '}
+            <a
+              class="font-medium text-brand underline underline-offset-4 dark:text-indigo-300"
+              href="https://clinicms-sigma.vercel.app"
+              target="_blank"
+              rel="noopener">ClinicMS</a
+            >.
+          </p>
+        </div>
+
+        <h2 class="section-title mt-10">Leadership</h2>
+        <div class="card mt-5 p-5">
+          <h3 class="font-bold">Senior Secretary · DAAN Khabar (DakshanA Alumni Network)</h3>
+          <p class="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Oct 2026 – present</p>
+          <p class="mt-3 text-sm">Junior Secretary, Oct 2025 – Oct 2026.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Scholarships</h2>
+        <ul class="mt-5 space-y-3">
+          {
+            scholarships.map((s) => (
+              <li class="card flex items-start gap-3 p-4 text-sm">
+                <span aria-hidden="true" class="mt-1.5 size-2 shrink-0 rounded-full bg-accent" />
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="defer-render bg-slate-50 py-16 dark:bg-slate-900/50" aria-labelledby="skills-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="skills-title" class="section-title">Skills</h2>
+      <p class="mt-2">Only tools used in the projects above.</p>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          Object.entries(skills).map(([group, items]) => (
+            <div class="card p-5">
+              <h3 class="font-bold">{group}</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                {items.map((i) => (
+                  <li class="rounded-md bg-indigo-50 px-2 py-0.5 text-sm text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="defer-render mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title">Contact</h2>
+    <p class="mt-2 max-w-xl">Open to internships. Email is the fastest way to reach me.</p>
+    <p class="mt-4">
+      <a
+        class="font-display text-lg font-bold break-all text-brand underline underline-offset-4 sm:text-xl dark:text-indigo-300"
+        href={`mailto:${email}`}>{email}</a
+      >
+    </p>
+    <ul class="mt-5 flex flex-wrap gap-3">
+      {
+        links.map((l) => (
+          <li>
+            <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener me">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style is:global>
+  @reference "../styles/global.css";
+  .chip {
+    @apply min-h-11 rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-300 dark:hover:border-indigo-300 dark:hover:text-indigo-300;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-brand bg-brand text-white hover:text-white dark:border-indigo-400 dark:bg-indigo-600 dark:text-white dark:hover:text-white;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#filters [data-filter]');
+  const cards = document.querySelectorAll<HTMLLIElement>('#project-grid > li');
+  const status = document.getElementById('filter-status')!;
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      cards.forEach((c) => {
+        const match = f === 'All' || c.dataset.cats!.split('|').includes(f);
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+    }),
+  );
+</script>

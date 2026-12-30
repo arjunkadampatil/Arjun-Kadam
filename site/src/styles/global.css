@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #4f46e5;
+  --color-accent: #06b6d4;
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-slate-900 dark:text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand dark:outline-indigo-300;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[12px] px-4 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-indigo-700;
+  }
+  .btn-ghost {
+    @apply border border-slate-300 text-slate-800 hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-100 dark:hover:border-indigo-300 dark:hover:text-indigo-300;
+  }
+  .card {
+    @apply rounded-[12px] border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+  .section-title {
+    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wide text-brand uppercase dark:text-indigo-300;
+  }
+}
