@@ -1,10 +1,11 @@
 ---
 import { siGithub, siLeetcode } from 'simple-icons';
+import globe from 'lucide-static/icons/globe.svg?raw';
 import fileText from 'lucide-static/icons/file-text.svg?raw';
 import layoutGrid from 'lucide-static/icons/layout-grid.svg?raw';
 import mail from 'lucide-static/icons/mail.svg?raw';
 
-export type IconName = 'github' | 'linkedin' | 'leetcode' | 'mail' | 'resume' | 'projects';
+export type IconName = 'github' | 'linkedin' | 'leetcode' | 'mail' | 'resume' | 'projects' | 'globe';
 
 // simple-icons dropped LinkedIn at LinkedIn's request; this path is from simple-icons 10.4.0 (CC0).
 const linkedinPath =
@@ -21,22 +22,24 @@ const outline: Partial<Record<IconName, string>> = {
   mail: lucideInner(mail),
   resume: lucideInner(fileText),
   projects: lucideInner(layoutGrid),
+  globe: lucideInner(globe),
 };
 
-const { name } = Astro.props as { name: IconName };
+const { name, size = 18 } = Astro.props as { name: IconName; size?: 16 | 18 };
+const cls = size === 16 ? 'size-4 shrink-0' : 'size-[18px] shrink-0';
 const path = brand[name];
 ---
 
 {
   path ? (
-    <svg class="size-[18px] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg class={cls} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
       <path d={path} />
     </svg>
   ) : (
     <svg
-      class="size-[18px] shrink-0"
-      width="18"
-      height="18"
+      class={cls}
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

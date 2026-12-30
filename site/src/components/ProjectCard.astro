@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
+import Icon from './Icon.astro';
 
 interface Props {
   project: Project;
@@ -64,14 +65,18 @@ const headingId = `p-${p.slug}`;
         {
           p.live && (
             <a class="btn btn-primary flex-1" href={p.live} target="_blank" rel="noopener" data-live>
-              Live<span class="sr-only">: {p.title} (opens in a new tab)</span>
+              <Icon name="globe" size={16} />
+              {p.liveLabel ?? 'Live'}
+              <span class="sr-only">: {p.title} (opens in a new tab)</span>
             </a>
           )
         }
         {
           p.code && (
             <a class="btn btn-ghost flex-1" href={p.code} target="_blank" rel="noopener" data-code>
-              Code<span class="sr-only">: {p.title} on GitHub (opens in a new tab)</span>
+              <Icon name="github" size={16} />
+              Code
+              <span class="sr-only">: {p.title} on GitHub (opens in a new tab)</span>
             </a>
           )
         }

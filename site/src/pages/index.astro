@@ -10,6 +10,7 @@ const links: { label: string; href: string; icon: IconName }[] = [
   { label: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/arjunkadampatil' },
 ];
 const email = 'arjunkadampatil693@gmail.com';
+const domains = categories.filter((c) => c !== 'Startup');
 
 const skills: Record<string, string[]> = {
   Languages: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL'],
@@ -60,11 +61,11 @@ const scholarships = [
 ---
 
 <Base
-  title="Arjun Kadam · Full-stack & ML projects"
-  description="Arjun Kadam, B.Tech Computer Science student at Sitare University (with SRMU, Lucknow). Builds full-stack apps and ML systems and ships them live."
+  title="Arjun Kadam · CSE projects: full-stack, ML, data and systems"
+  description="Arjun Kadam, B.Tech CSE student at Sitare University (with SRMU, Lucknow). Builds across computer science: full-stack web, backend and APIs, ML and deep learning, data science, search and programming languages, and ships every project live."
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20" aria-labelledby="hero-title">
-    <p class="eyebrow">B.Tech Computer Science · Graduating May 2028</p>
+    <p class="eyebrow">B.Tech CSE · Graduating May 2028</p>
     <div class="mt-4 flex items-center gap-5 sm:gap-8">
       <picture class="ml-2 shrink-0">
         <source type="image/avif" srcset="/arjun-160.avif 1x, /arjun-320.avif 2x" />
@@ -88,8 +89,21 @@ const scholarships = [
       </div>
     </div>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-800 sm:text-xl dark:text-slate-200">
-      I build full-stack apps and ML systems, and ship them live.
+      I build across computer science: full-stack web apps, backend systems and APIs, machine learning and deep learning,
+      data science and analytics, search and information retrieval, and programming languages, and I ship every project
+      live.
     </p>
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Jump to projects by domain">
+      {
+        domains.map((d) => (
+          <li>
+            <button type="button" class="domain-chip" data-domain={d}>
+              {d}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
     <div class="mt-8 flex flex-wrap gap-3">
       <a class="btn btn-primary" href="#projects"><Icon name="projects" />Projects</a>
       <a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf"><Icon name="resume" />Resume (PDF)</a>
@@ -107,7 +121,7 @@ const scholarships = [
   </section>
 
   <section id="projects" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">Projects</h2>
+    <h2 id="projects-title" class="section-title scroll-mt-20" tabindex="-1">Projects</h2>
     <p class="mt-2 max-w-2xl">
       Every number below comes from the project’s own README or results files. Team projects say who did what.
     </p>
@@ -259,6 +273,9 @@ const scholarships = [
   .chip {
     @apply min-h-11 rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-300 dark:hover:border-indigo-300 dark:hover:text-indigo-300;
   }
+  .domain-chip {
+    @apply min-h-9 rounded-full bg-indigo-50 px-3 text-xs font-semibold text-indigo-800 ring-1 ring-indigo-200 transition-colors hover:bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-200 dark:ring-indigo-800 dark:hover:bg-indigo-900;
+  }
   .chip[aria-pressed='true'] {
     @apply border-brand bg-brand text-white hover:text-white dark:border-indigo-400 dark:bg-indigo-600 dark:text-white dark:hover:text-white;
   }
@@ -279,6 +296,14 @@ const scholarships = [
         if (match) shown++;
       });
       status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-domain]').forEach((d) =>
+    d.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>(`#filters [data-filter="${d.dataset.domain}"]`)!.click();
+      const heading = document.getElementById('projects-title')!;
+      heading.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      heading.focus({ preventScroll: true });
     }),
   );
 </script>
