@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { categories, projects } from '../data/projects';
 
-const links = [
-  { label: 'GitHub', href: 'https://github.com/arjunkadampatil' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arjun-kadam-a2394631a' },
-  { label: 'LeetCode', href: 'https://leetcode.com/u/arjunkadampatil' },
+const links: { label: string; href: string; icon: IconName }[] = [
+  { label: 'GitHub', icon: 'github', href: 'https://github.com/arjunkadampatil' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/arjun-kadam-a2394631a' },
+  { label: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/arjunkadampatil' },
 ];
 const email = 'arjunkadampatil693@gmail.com';
 
@@ -90,16 +91,17 @@ const scholarships = [
       I build full-stack apps and ML systems, and ship them live.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href="#projects">Projects</a>
-      <a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf">Resume (PDF)</a>
+      <a class="btn btn-primary" href="#projects"><Icon name="projects" />Projects</a>
+      <a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf"><Icon name="resume" />Resume (PDF)</a>
       {
         links.map((l) => (
           <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener me">
+            <Icon name={l.icon} />
             {l.label}
           </a>
         ))
       }
-      <a class="btn btn-ghost" href={`mailto:${email}`}>Email</a>
+      <a class="btn btn-ghost" href={`mailto:${email}`}><Icon name="mail" />Email</a>
     </div>
     <div aria-hidden="true" class="mt-12 h-1 w-24 rounded-full bg-gradient-to-r from-brand to-accent"></div>
   </section>
@@ -232,8 +234,8 @@ const scholarships = [
     <p class="mt-2 max-w-xl">Open to internships. Email is the fastest way to reach me.</p>
     <p class="mt-4">
       <a
-        class="font-display text-lg font-bold break-all text-brand underline underline-offset-4 sm:text-xl dark:text-indigo-300"
-        href={`mailto:${email}`}>{email}</a
+        class="inline-flex items-center gap-2 font-display text-lg font-bold break-all text-brand underline underline-offset-4 sm:text-xl dark:text-indigo-300"
+        href={`mailto:${email}`}><Icon name="mail" />{email}</a
       >
     </p>
     <ul class="mt-5 flex flex-wrap gap-3">
@@ -241,12 +243,13 @@ const scholarships = [
         links.map((l) => (
           <li>
             <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener me">
+              <Icon name={l.icon} />
               {l.label}
             </a>
           </li>
         ))
       }
-      <li><a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      <li><a class="btn btn-ghost" href="/Arjun_Kadam_Resume.pdf"><Icon name="resume" />Resume (PDF)</a></li>
     </ul>
   </section>
 </Base>
